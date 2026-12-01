@@ -1,33 +1,35 @@
 import { readFile } from "node:fs/promises";
 
-async function readInput(type: "lines"): Promise<string[]>;
-async function readInput(type: "matrix"): Promise<string[][]>;
-async function readInput(type: "lines" | "matrix") {
-  const file = await readFile("input.txt", "utf8");
+async function readInput(type: "lines", test?: boolean): Promise<string[]>;
+async function readInput(type: "matrix", test?: boolean): Promise<string[][]>;
+async function readInput(type: "lines" | "matrix", test?: boolean) {
+	const file = await readFile(test ? "test.txt" : "input.txt", "utf8");
 
-  const lines = file.split("/\r?\n/");
+	const lines = file.split("\r\n");
 
-  if (type === "lines") {
-    return lines;
-  }
+	if (type === "lines") {
+		return lines;
+	}
 
-  const matrix = lines.map((l) => [...l]);
+	const matrix = lines.map((l) => [...l]);
 
-  return matrix;
+	return matrix;
 }
 
 function printInput(input: string[] | string[][]) {
-  if (Array.isArray(input[0])) {
-    const matrix = input as string[][];
-    for (const row of matrix) {
-      console.log(row.join(""));
-    }
-  } else {
-    const lines = input as string[];
-    for (const line of lines) {
-      console.log(line);
-    }
-  }
+	if (Array.isArray(input[0])) {
+		const matrix = input as string[][];
+		for (const row of matrix) {
+			console.log(row.join(""));
+		}
+
+		return;
+	}
+
+	const lines = input as string[];
+	for (const line of lines) {
+		console.log(line);
+	}
 }
 
-export { readInput, printInput };
+export { printInput, readInput };
